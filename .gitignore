@@ -1,0 +1,4 @@
+.zig-cache/
+zig-out/
+# Puzzle inputs shouldn't be published (AoC asks people not to share them)
+input/
