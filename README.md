@@ -23,3 +23,13 @@ zig build bench                        # benchmark every day that has an input
 - Each part gets its own arena (freed after the part), so nothing needs to be freed.
 - Each part is timed on its own. Reading the input file isn't counted.
 - Parts that still return `error.NotImplemented` print `-`.
+
+## How I use Claude
+
+I write the solutions myself. I use [Claude Code](https://claude.com/claude-code) as a reviewer and tutor, not to solve the puzzles:
+
+- **Grading:** once a day works, I ask Claude to grade it out of 5 on correctness, performance, idiomatic Zig 0.17 and clarity. It runs the tests and timings, then gives a few concrete suggestions with line references, without spoiling better approaches unless I ask. I fix things and ask it to grade again.
+- **Performance questions:** when I ask why something is fast or slow (e.g. modulo vs. a branch vs. a lookup table), it writes small benchmarks to check its explanation instead of guessing.
+- **Chores:** small refactors I ask for, commits, pushes and README updates.
+
+
