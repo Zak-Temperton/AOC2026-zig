@@ -20,7 +20,6 @@ zig build bench                        # benchmark every day that has an input
 
 - Solutions live in `src/days/dayNN.zig` as `part1` / `part2`, each taking
   `(gpa: Allocator, input: []const u8)` and returning an integer or `[]const u8`.
-- Each part gets its own arena (freed after the part), so you don't need to free anything.
+- Each part gets its own arena (freed after the part), so nothing needs to be freed.
 - Each part is timed on its own. Reading the input file isn't counted.
-- Put puzzle inputs in `input/dayNN.txt` (git-ignored).
 - Parts that still return `error.NotImplemented` print `-`.
