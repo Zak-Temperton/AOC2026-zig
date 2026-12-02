@@ -1,5 +1,10 @@
 # Advent of Code 2026 — Zig 0.17
 
+| Day | Puzzle | Solution |
+|----:|--------|----------|
+| 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [day01.zig](src/days/day01.zig) |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [day02.zig](src/days/day02.zig) |
+
 ```sh
 zig build run -- 3                     # run day 3 with input/day03.txt
 zig build run -- 3 input/day03-ex.txt  # run day 3 on another input file
