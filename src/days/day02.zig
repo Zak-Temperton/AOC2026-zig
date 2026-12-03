@@ -57,21 +57,21 @@ pub fn part2(_: Allocator, input: []const u8) !u32 {
     return distance;
 }
 
-const example_1a = "roygbv";
-const example_1b = "vbgyor";
-const example_1c = "vvvvvv";
-
 test "day 02 part 1" {
+    const example_1a = "roygbv";
+    const example_1b = "vbgyor";
+    const example_1c = "vvvvvv";
     var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena.deinit();
     try std.testing.expectEqual(11, try part1(arena.allocator(), example_1a));
     try std.testing.expectEqual(30, try part1(arena.allocator(), example_1b));
     try std.testing.expectEqual(35, try part1(arena.allocator(), example_1c));
 }
-const example_2a = "vrvbvg";
-const example_2b = "groovyyoyo";
-const example_2c = "roygbvroygbvroygbv";
+
 test "day 02 part 2" {
+    const example_2a = "vrvbvg";
+    const example_2b = "groovyyoyo";
+    const example_2c = "roygbvroygbvroygbv";
     var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena.deinit();
     try std.testing.expectEqual(33, try part2(arena.allocator(), example_2a));
