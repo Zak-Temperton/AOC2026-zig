@@ -1,9 +1,15 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
+// Solutions get an arena allocator (freed after each part), so no need to free.
+// Return any integer type, or []const u8 for string answers.
+
 fn findWidth(input: []const u8) usize {
     for (input, 0..) |c, i| {
-        if (c != '#' and c != '.') return i;
+        if (c != '#' and c != '.') {
+            std.debug.assert(i <= 255); // rows and columns are stored as u256 bitsets
+            return i;
+        }
     }
     unreachable;
 }
@@ -13,7 +19,7 @@ fn findTrueWidth(width: usize, input: []const u8) usize {
     return if (input[width] == '\n') width + 1 else width + 2;
 }
 
-inline fn isCorner(input: []const u8, true_width: usize, x: usize, y: usize) bool {
+fn isCorner(input: []const u8, true_width: usize, x: usize, y: usize) bool {
     return input[x + y * true_width] == '#';
 }
 
@@ -22,49 +28,36 @@ fn reverseBits(bits: u256, width: usize) u256 {
 }
 
 const one: u256 = 1;
-const two: u256 = 2;
-// Solutions get an arena allocator (freed after each part), so no need to free.
-// Return any integer type, or []const u8 for string answers.
 
-pub fn part1(gpa: Allocator, input: []const u8) !u32 {
+pub fn part1(_: Allocator, input: []const u8) !u32 {
     const width = findWidth(input);
     const true_width = findTrueWidth(width, input);
-    const horizontal = try gpa.alloc(u256, width);
-    @memset(horizontal, 0);
-    const vertical = try gpa.alloc(u256, width);
-    @memset(vertical, 0);
+
+    var squares: u32 = 0;
+
     for (0..width) |y| {
         for (0..width) |x| {
             if (isCorner(input, true_width, x, y)) {
-                horizontal[y] |= one << @intCast(x);
-                vertical[x] |= one << @intCast(y);
-            }
-        }
-    }
-
-    var squares: u32 = 0;
-    for (0..width) |y| {
-        for (0..width) |x| {
-            for (1..width - @max(x, y)) |side| {
-                const mask: u256 = (one << @intCast(side)) + 1;
-                const top = (horizontal[y] >> @intCast(x)) & mask;
-                const bottom = reverseBits((horizontal[y + side] >> @intCast(x)) & mask, side);
-                const right = reverseBits((vertical[x] >> @intCast(y)) & mask, side);
-                const left = (vertical[x + side] >> @intCast(y)) & mask;
-
-                squares += @popCount((top & bottom & left & right) >> 1);
+                for (1..width - @max(x, y)) |offset| {
+                    if (isCorner(input, true_width, x + offset, y) and
+                        isCorner(input, true_width, x, y + offset) and
+                        isCorner(input, true_width, x + offset, y + offset))
+                    {
+                        squares += 1;
+                    }
+                }
             }
         }
     }
     return squares;
 }
 
-pub fn part2(gpa: Allocator, input: []const u8) !u64 {
+pub fn part2(arena: Allocator, input: []const u8) !u64 {
     const width = findWidth(input);
     const true_width = findTrueWidth(width, input);
-    const horizontal = try gpa.alloc(u256, width);
+    const horizontal = try arena.alloc(u256, width);
     @memset(horizontal, 0);
-    const vertical = try gpa.alloc(u256, width);
+    const vertical = try arena.alloc(u256, width);
     @memset(vertical, 0);
     for (0..width) |y| {
         for (0..width) |x| {
@@ -79,7 +72,7 @@ pub fn part2(gpa: Allocator, input: []const u8) !u64 {
     for (0..width) |y| {
         for (0..width) |x| {
             for (1..width - @max(x, y)) |side| {
-                const mask: u256 = (two << @intCast(side)) - 1;
+                const mask: u256 = (one << @intCast(side + 1)) - 1;
                 const top = (horizontal[y] >> @intCast(x)) & mask;
                 const bottom = reverseBits((horizontal[y + side] >> @intCast(x)) & mask, side);
                 const right = reverseBits((vertical[x] >> @intCast(y)) & mask, side);
