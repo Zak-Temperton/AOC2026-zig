@@ -4,6 +4,7 @@
 |----:|--------|----------|
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [day01.zig](src/days/day01.zig) |
 | 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [day02.zig](src/days/day02.zig) |
+| 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [day03.zig](src/days/day03.zig) |
 
 ```sh
 zig build run -- 3                     # run day 3 with input/day03.txt
