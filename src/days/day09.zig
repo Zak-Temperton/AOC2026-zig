@@ -4,14 +4,14 @@ const Allocator = std.mem.Allocator;
 // Solutions get an arena allocator (freed after each part), so no need to free.
 // Return any integer type, or []const u8 for string answers.
 
-pub fn part1(gpa: Allocator, input: []const u8) !u64 {
-    _ = gpa;
+pub fn part1(arena: Allocator, input: []const u8) !u64 {
+    _ = arena;
     _ = input;
     return error.NotImplemented;
 }
 
-pub fn part2(gpa: Allocator, input: []const u8) !u64 {
-    _ = gpa;
+pub fn part2(arena: Allocator, input: []const u8) !u64 {
+    _ = arena;
     _ = input;
     return error.NotImplemented;
 }

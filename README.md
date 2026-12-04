@@ -20,7 +20,7 @@ zig build bench                        # benchmark every day that has an input
   and reports min / median / mean. The arena is reset between runs outside the timer.
 
 - Solutions live in `src/days/dayNN.zig` as `part1` / `part2`, each taking
-  `(gpa: Allocator, input: []const u8)` and returning an integer or `[]const u8`.
+  `(arena: Allocator, input: []const u8)` and returning an integer or `[]const u8`.
 - Each part gets its own arena (freed after the part), so nothing needs to be freed.
 - Each part is timed on its own. Reading the input file isn't counted.
 - Parts that still return `error.NotImplemented` print `-`.
