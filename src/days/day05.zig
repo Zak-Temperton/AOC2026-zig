@@ -10,39 +10,36 @@ const Buttons = struct {
         bksp,
         oct,
 
+        /// oct_pairs[i] is the 6-bit value i written as two octal digits in decimal (e.g. 0o17 -> 17).
+        const oct_pairs: [64]u32 = blk: {
+            var table: [64]u32 = undefined;
+            for (&table, 0..) |*entry, i| entry.* = (i >> 3) * 10 + (i & 7);
+            break :blk table;
+        };
+
+        /// num must be <= 9999 (4 decimal digits, 14 bits).
         fn run(self: Instruction, num: u32) u32 {
             return switch (self) {
                 .append => |i| num * 10 + i,
                 .mul => |i| num * i,
                 .div => |i| num / i,
                 .replace => |i| blk: {
+                    // 4 digits; leading zeros (tmp == 0 past the first digit) aren't replaced
                     var tmp = num;
                     var ans: u32 = 0;
-                    var place: u32 = 1;
-                    while (tmp > 0 or place == 1) {
+                    inline for (.{ 1, 10, 100, 1000 }) |place| {
                         const digit = tmp % 10;
-                        if (digit == i.from) {
-                            ans += place * i.to;
-                        } else {
-                            ans += place * digit;
-                        }
-                        place *= 10;
+                        const is_digit = place == 1 or tmp > 0;
+                        ans += place * (if (is_digit and digit == i.from) i.to else digit);
                         tmp /= 10;
                     }
                     break :blk ans;
                 },
                 .bksp => num / 10,
                 .oct => blk: {
-                    var tmp = num;
-                    var ans: u32 = 0;
-                    var place: u32 = 1;
-                    while (tmp > 0) {
-                        const digit = tmp & 0b111;
-                        ans += place * digit;
-                        place *= 10;
-                        tmp >>= 3;
-                    }
-                    break :blk ans;
+                    // 14 bits fit in three 6-bit chunks of two octal digits each
+                    const t = oct_pairs;
+                    break :blk t[num & 63] + 100 * t[(num >> 6) & 63] + 10000 * t[(num >> 12) & 63];
                 },
             };
         }
@@ -84,7 +81,8 @@ const Buttons = struct {
         comptime max_presses: ?usize,
         comptime limit: u32,
     ) u32 {
-        var reachable: [limit + 1]u32 = undefined;
+        comptime std.debug.assert(limit <= 9999);
+        var reachable: [limit + 1]u16 = undefined;
         var seen: [limit + 1]bool = @splat(false);
         reachable[0] = 0;
         seen[0] = true;
@@ -99,7 +97,7 @@ const Buttons = struct {
                 for (self.buttons) |instr| {
                     const num = instr.run(val);
                     if (num <= limit and !seen[num]) {
-                        reachable[new_end] = num;
+                        reachable[new_end] = @intCast(num);
                         seen[num] = true;
                         new_end += 1;
                     }
