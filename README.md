@@ -5,6 +5,8 @@
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [day01.zig](src/days/day01.zig) |
 | 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [day02.zig](src/days/day02.zig) |
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [day03.zig](src/days/day03.zig) |
+| 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [day04.zig](src/days/day04.zig) |
+| 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [day05.zig](src/days/day05.zig) |
 
 ```sh
 zig build run -- 3                     # run day 3 with input/day03.txt
